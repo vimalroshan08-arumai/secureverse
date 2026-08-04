@@ -1,0 +1,42 @@
+.digital-twin {
+  padding: 1rem;
+}
+.status {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+}
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.sensor-card {
+  background: var(--bg-secondary);
+  padding: 1.2rem;
+  border-radius: 8px;
+  text-align: center;
+}
+.sensor-card span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+.sensor-card strong {
+  font-size: 1.8rem;
+  color: var(--accent-primary);
+}
+.twin-visual {
+  background: var(--bg-secondary);
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+}
+.placeholder-3d {
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+}

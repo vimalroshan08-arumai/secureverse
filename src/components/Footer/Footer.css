@@ -1,0 +1,7 @@
+.footer {
+  background: var(--bg-secondary);
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
