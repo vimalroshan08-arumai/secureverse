@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — SecureVerse</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html">SecureVerse</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="auth-card">
+        <h1>Sign in to SecureVerse</h1>
+        <div class="notification" id="status-message">Use demo credentials or create an account.</div>
+        <form id="signin-form">
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-row">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit">Sign In</button>
+        </form>
+        <p>Demo user: <strong>demo@secureverse.com</strong> / <strong>Demo123!</strong></p>
+      </article>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

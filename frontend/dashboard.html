@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureVerse Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html">SecureVerse</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="signin.html">Sign In</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">SecureVerse Analyst Portal</p>
+        <h1>Live attack simulation dashboard</h1>
+        <p>Monitor current risk, live alerts, and generated reports for synthetic industrial systems.</p>
+      </section>
+
+      <section class="dashboard-actions">
+        <button id="start-simulation">Start New Attack Simulation</button>
+        <button id="generate-report">Generate Report</button>
+        <button id="logout">Sign Out</button>
+      </section>
+
+      <section class="dashboard-grid" id="summary-cards">
+        <div class="card">
+          <h3>Simulation Status</h3>
+          <p class="status" id="status-value">Loading…</p>
+        </div>
+        <div class="card">
+          <h3>Attack Success Rate</h3>
+          <p class="metric" id="success-value">—</p>
+        </div>
+        <div class="card">
+          <h3>Detection Delay</h3>
+          <p class="metric" id="delay-value">—</p>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>Recent Alerts</h2>
+        <ul class="alert-list" id="alerts-list">
+          <li>Loading alerts…</li>
+        </ul>
+      </section>
+
+      <section class="content-block">
+        <h2>Recent Reports</h2>
+        <ul class="report-list" id="reports-list">
+          <li>Loading reports…</li>
+        </ul>
+      </section>
+
+      <section class="content-block">
+        <h2>Active Campaign History</h2>
+        <ul class="report-list" id="history-list">
+          <li>Loading campaign history…</li>
+        </ul>
+      </section>
+    </main>
+    <script src="js/dashboard.js"></script>
+
+    <footer class="site-footer">
+      <p>© 2026 SecureVerse. Demo content only.</p>
+    </footer>
+  </body>
+</html>

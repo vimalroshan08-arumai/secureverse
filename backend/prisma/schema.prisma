@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      String   @default("analyst")
+  createdAt DateTime @default(now())
+}
+
+model AttackCampaign {
+  id          String          @id @default(cuid())
+  name        String          @unique
+  vector      String
+  status      String
+  successRate Float
+  startedAt   DateTime        @default(now())
+  simulations SimulationRun[]
+}
+
+model SimulationRun {
+  id                String          @id @default(cuid())
+  status            String
+  attackSuccessRate Float
+  detectionDelay    Int
+  startedAt         DateTime        @default(now())
+  endedAt           DateTime?
+  campaignId        String?
+  campaign          AttackCampaign? @relation(fields: [campaignId], references: [id])
+  alerts            Alert[]
+  reports           Report[]
+}
+
+model Alert {
+  id           String        @id @default(cuid())
+  simulationId String
+  timestamp    DateTime      @default(now())
+  sensor       String
+  anomalyScore Float
+  simulation   SimulationRun @relation(fields: [simulationId], references: [id])
+}
+
+model Report {
+  id           String        @id @default(cuid())
+  simulationId String
+  generatedAt  DateTime      @default(now())
+  summary      String
+  simulation   SimulationRun @relation(fields: [simulationId], references: [id])
+}
