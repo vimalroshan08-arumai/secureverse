@@ -104,7 +104,7 @@ Unexpected server errors are logged locally and returned as generic JSON message
 - Apply existing migrations locally with `npm run db:deploy`.
 - `npm run seed` is for development only; it creates an example analyst and synthetic campaign data. It does not reset an existing demo account password.
 - PostgreSQL data stays in the local Docker volume named `database_pgdata`.
-- The prior credential remains in older Git history. This branch removes tracked environment files and rotates local settings, but does not rewrite shared Git history; do not reuse that credential. Purging history requires coordinated history rewriting and a force-push.
+- The exposed credential has been removed from rewritten branch histories. Older clones, forks, backups, or GitHub-cached pull-request objects may still retain it; continue treating it as compromised and contact GitHub Support if old commit or blob URLs still expose it.
 
 ## GitHub Pages limitation
 
