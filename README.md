@@ -108,4 +108,6 @@ Unexpected server errors are logged locally and returned as generic JSON message
 
 ## GitHub Pages limitation
 
-The Express-served app needs its backend and local PostgreSQL database. GitHub Pages serves static files only, so publishing the frontend there would not provide the API or database. A Pages copy cannot use a developer’s localhost backend for public visitors; this project does not deploy its backend or database to the cloud.
+The Pages workflow publishes only the static informational preview in `frontend/pages/`. It excludes sign-in, the dashboard, browser scripts, and all backend/database code. The full app and PostgreSQL stay local; public visitors cannot use a developer's localhost API.
+
+After this change is merged, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. A push to `master` then deploys the static preview at [https://vimalroshan08-arumai.github.io/secureverse/](https://vimalroshan08-arumai.github.io/secureverse/). Opening this pull request does not deploy it; the site is live only after the workflow succeeds.
