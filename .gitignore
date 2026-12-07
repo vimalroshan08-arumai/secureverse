@@ -17,6 +17,7 @@
 /out
 /dist
 /build
+/_site/
 
 # Logs
 npm-debug.log*

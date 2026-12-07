@@ -106,8 +106,14 @@ Unexpected server errors are logged locally and returned as generic JSON message
 - PostgreSQL data stays in the local Docker volume named `database_pgdata`.
 - The exposed credential has been removed from rewritten branch histories. Older clones, forks, backups, or GitHub-cached pull-request objects may still retain it; continue treating it as compromised and contact GitHub Support if old commit or blob URLs still expose it.
 
-## GitHub Pages limitation
+## Public static preview
 
-The Pages workflow publishes only the static informational preview in `frontend/pages/`. It excludes sign-in, the dashboard, browser scripts, and all backend/database code. The full app and PostgreSQL stay local; public visitors cannot use a developer's localhost API.
+The GitHub Pages workflow and Vercel configuration publish only the informational pages in `frontend/pages/` and their shared stylesheet. They exclude sign-in, the dashboard, browser scripts, and all backend/database code. The full app and PostgreSQL stay local; public visitors cannot use a developer's localhost API.
 
-After this change is merged, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. A push to `master` then deploys the static preview at [https://vimalroshan08-arumai.github.io/secureverse/](https://vimalroshan08-arumai.github.io/secureverse/). Opening this pull request does not deploy it; the site is live only after the workflow succeeds.
+### Vercel
+
+Import this repository into Vercel with the repository root (`.`) as the project root and the **Other** framework preset. The checked-in `vercel.json` builds and serves only the static preview; no environment variables or cloud database are needed. Vercel creates preview deployments for branches and a production deployment from the configured production branch. The site is not live until the repository is connected and a deployment succeeds.
+
+### GitHub Pages
+
+After merging the Pages workflow, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. A push to `master` then deploys the static preview at [https://vimalroshan08-arumai.github.io/secureverse/](https://vimalroshan08-arumai.github.io/secureverse/). The site is live only after the workflow succeeds.
