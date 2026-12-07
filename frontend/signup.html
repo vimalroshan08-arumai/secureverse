@@ -10,10 +10,10 @@
     <header class="site-header">
       <div class="container">
         <a class="brand" href="index.html">SecureVerse</a>
-        <nav aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/about.html">About</a>
-          <a href="/dashboard.html">Dashboard</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
           <a href="signin.html">Sign In</a>
         </nav>
       </div>
@@ -22,7 +22,7 @@
     <main class="container">
       <article class="auth-card">
         <h1>Create an Analyst Account</h1>
-        <div class="notification" id="status-message" role="status" aria-live="polite">Create a local analyst account. Passwords must be at least 12 characters.</div>
+        <div class="notification" id="status-message">Use this form to register a demo analyst account.</div>
         <form id="signup-form">
           <div class="form-row">
             <label for="email">Email</label>
@@ -30,7 +30,7 @@
           </div>
           <div class="form-row">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required />
+            <input id="password" name="password" type="password" autocomplete="new-password" required />
           </div>
           <button type="submit">Create Account</button>
         </form>

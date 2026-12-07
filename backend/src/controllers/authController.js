@@ -6,35 +6,20 @@ const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'strict',
-  path: '/',
   maxAge: 7 * 24 * 60 * 60 * 1000,
 }
 
 const signup = async (req, res) => {
-  const { email, password } = req.body || {}
-  const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : ''
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254) {
-    return res.status(400).json({ message: 'Enter a valid email address.' })
-  }
-  if (typeof password !== 'string' || password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) {
-    return res.status(400).json({ message: 'Password must be at least 12 characters and no more than 72 bytes.' })
-  }
+  const { email, password } = req.body
+  if (!email || !password) return res.status(400).json({ message: 'Email and password required' })
 
-  const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } })
-  if (existing) return res.status(409).json({ message: 'An account with that email already exists.' })
+  const existing = await prisma.user.findUnique({ where: { email } })
+  if (existing) return res.status(400).json({ message: 'User already exists' })
 
   const hashed = await bcrypt.hash(password, 10)
-  let user
-  try {
-    user = await prisma.user.create({
-      data: { email: normalizedEmail, password: hashed, role: 'analyst' },
-    })
-  } catch (error) {
-    if (error.code === 'P2002') {
-      return res.status(409).json({ message: 'An account with that email already exists.' })
-    }
-    throw error
-  }
+  const user = await prisma.user.create({
+    data: { email, password: hashed, role: 'analyst' },
+  })
 
   const token = signToken(user)
   res.cookie('token', token, cookieOptions)
@@ -42,11 +27,8 @@ const signup = async (req, res) => {
 }
 
 const signin = async (req, res) => {
-  const { email, password } = req.body || {}
-  if (typeof email !== 'string' || typeof password !== 'string') {
-    return res.status(400).json({ message: 'Email and password are required.' })
-  }
-  const user = await prisma.user.findUnique({ where: { email: email.trim().toLowerCase() } })
+  const { email, password } = req.body
+  const user = await prisma.user.findUnique({ where: { email } })
   if (!user) return res.status(401).json({ message: 'Invalid credentials' })
 
   const isValid = await bcrypt.compare(password, user.password)

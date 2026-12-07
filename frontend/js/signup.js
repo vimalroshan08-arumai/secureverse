@@ -27,7 +27,7 @@ const handleSignup = async (event) => {
     }
     notify('Account created. Redirecting to dashboard…')
     window.location.href = '/dashboard.html'
-  } catch {
+  } catch (err) {
     notify('Unable to connect to the backend', true)
   }
 }

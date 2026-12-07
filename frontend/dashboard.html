@@ -10,11 +10,11 @@
     <header class="site-header">
       <div class="container">
         <a class="brand" href="index.html">SecureVerse</a>
-        <nav aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a href="/about.html">About</a>
-          <a href="/dashboard.html" aria-current="page">Dashboard</a>
-          <a href="/signin.html">Sign In</a>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="signin.html">Sign In</a>
         </nav>
       </div>
     </header>
@@ -27,11 +27,10 @@
       </section>
 
       <section class="dashboard-actions">
-        <button id="start-simulation" type="button">Start New Synthetic Simulation</button>
-        <button id="generate-report" type="button">Generate Report</button>
-        <button id="logout" type="button">Sign Out</button>
+        <button id="start-simulation">Start New Attack Simulation</button>
+        <button id="generate-report">Generate Report</button>
+        <button id="logout">Sign Out</button>
       </section>
-      <div class="notification" id="dashboard-message" role="status" aria-live="polite">Loading dashboard data…</div>
 
       <section class="dashboard-grid" id="summary-cards">
         <div class="card">
@@ -50,14 +49,14 @@
 
       <section class="content-block">
         <h2>Recent Alerts</h2>
-        <ul class="alert-list" id="alerts-list" aria-live="polite">
+        <ul class="alert-list" id="alerts-list">
           <li>Loading alerts…</li>
         </ul>
       </section>
 
       <section class="content-block">
         <h2>Recent Reports</h2>
-        <ul class="report-list" id="reports-list" aria-live="polite">
+        <ul class="report-list" id="reports-list">
           <li>Loading reports…</li>
         </ul>
       </section>
