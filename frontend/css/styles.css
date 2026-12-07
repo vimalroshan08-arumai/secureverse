@@ -31,6 +31,13 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
 }
 
 .brand {
@@ -41,7 +48,6 @@ body {
 }
 
 nav a {
-  margin-left: 1rem;
   color: #475569;
   text-decoration: none;
 }
@@ -171,6 +177,18 @@ button:hover {
   background: #1e293b;
 }
 
+button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
 .notification {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -199,4 +217,11 @@ button:hover {
 
 .has-error {
   color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .site-header .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

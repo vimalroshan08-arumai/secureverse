@@ -1,29 +1,17 @@
 const prisma = require('../utils/prisma')
 
 const getCurrentAlerts = async (req, res) => {
-  try {
-    const alerts = await prisma.alert.findMany({
-      orderBy: { timestamp: 'desc' },
-      take: 8,
-    })
+  const alerts = await prisma.alert.findMany({
+    orderBy: { timestamp: 'desc' },
+    take: 8,
+  })
 
-    if (!alerts.length) {
-      return res.json([
-        { id: 'a1', severity: 'Critical', message: 'Unauthorized access detected on Controller A3', timestamp: new Date().toISOString() },
-        { id: 'a2', severity: 'High', message: 'Firmware integrity anomaly on Sensor T2', timestamp: new Date().toISOString() },
-        { id: 'a3', severity: 'Medium', message: 'Network latency spike in data bus', timestamp: new Date().toISOString() },
-      ])
-    }
-
-    res.json(alerts.map((alert) => ({
-      id: alert.id,
-      severity: alert.anomalyScore > 85 ? 'Critical' : alert.anomalyScore > 70 ? 'High' : 'Medium',
-      message: `${alert.sensor} reported anomaly score ${alert.anomalyScore.toFixed(0)}`,
-      timestamp: alert.timestamp,
-    })))
-  } catch (err) {
-    res.status(500).json({ error: err.message })
-  }
+  res.json(alerts.map((alert) => ({
+    id: alert.id,
+    severity: alert.anomalyScore > 85 ? 'Critical' : alert.anomalyScore > 70 ? 'High' : 'Medium',
+    message: `${alert.sensor} reported anomaly score ${alert.anomalyScore.toFixed(0)}`,
+    timestamp: alert.timestamp,
+  })))
 }
 
 const streamAlerts = (req, res) => {
