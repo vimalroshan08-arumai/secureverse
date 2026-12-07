@@ -1,12 +1,5 @@
 # SecureVerse Frontend
 
-This frontend is now a static HTML site.
+The standalone HTML interface is served by the Express backend so that browser requests to `/api/*` remain same-origin and can use the authentication cookie.
 
-## Files
-- `index.html` — home/pitch page
-- `about.html` — project description and roadmap
-- `dashboard.html` — mock analyst dashboard
-- `css/styles.css` — shared styling
-
-## Run locally
-Open `index.html` in a browser, or serve the `frontend/` folder with any static server.
+Start the app using the PowerShell instructions in the repository [README](../README.md). Do not open the HTML files directly from disk; direct file access does not provide the backend API.

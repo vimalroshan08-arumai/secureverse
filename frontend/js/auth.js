@@ -29,7 +29,7 @@ const handleSignin = async (event) => {
 
     notify('Signed in successfully. Redirecting…')
     window.location.href = '/dashboard.html'
-  } catch (err) {
+  } catch {
     notify('Unable to connect to the backend', true)
   }
 }
