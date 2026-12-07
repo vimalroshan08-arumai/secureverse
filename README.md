@@ -19,19 +19,31 @@ SecureVerse is a local-only, defensive cyber-physical systems (CPS) demo. It use
 
 Run these commands from the repository root.
 
-1. If you do not already have a local environment file, create one from the template and replace both local-only placeholders:
+1. If you do not already have a local environment file, create one from the template:
 
    ```powershell
    if (-not (Test-Path .\backend\.env)) {
      Copy-Item .\backend\.env.example .\backend\.env
-     $dbPassword = [guid]::NewGuid().ToString('N')
-     $jwtSecret = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
-     (Get-Content .\backend\.env -Raw).Replace('change-me-local-db-password', $dbPassword).Replace('replace-with-random-local-jwt-secret', $jwtSecret) |
-       Set-Content .\backend\.env -Encoding ascii
    }
+   $dbPassword = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+   $jwtSecret = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+   $lines = foreach ($line in (Get-Content .\backend\.env.example)) {
+     if ($line.StartsWith('JWT_SECRET=')) { 'JWT_SECRET=' + $jwtSecret }
+     elseif ($line.StartsWith('POSTGRES_PASSWORD=')) { 'POSTGRES_PASSWORD=' + $dbPassword }
+     elseif ($line.StartsWith('DATABASE_URL=')) { 'DATABASE_URL=postgresql://secureverse:' + $dbPassword + '@localhost:5432/secureverse_db?schema=public' }
+     else { $line }
+   }
+   Set-Content .\backend\.env -Value $lines -Encoding ascii
    ```
 
-   If `backend/.env` already exists, keep it and check that it contains `JWT_SECRET` (at least 32 characters) and the PostgreSQL settings shown in `.env.example`; do not overwrite existing data. `backend/.env` is ignored by Git. Keep the database password in `POSTGRES_PASSWORD` and `DATABASE_URL` in sync if you change it manually.
+   This writes the repository's default local settings and does not touch database data. Because a prior commit included a weak local database credential, do not reuse it. If you have an existing PostgreSQL volume, start the container and rotate the role password before running migrations:
+
+   ```powershell
+   $dbPassword = (Get-Content .\backend\.env | Where-Object { $_ -match '^POSTGRES_PASSWORD=' }) -split '=', 2 | Select-Object -Last 1
+   docker compose --env-file .\backend\.env -f .\database\docker-compose.yml exec -u postgres postgres psql -U secureverse -d postgres -c "ALTER ROLE secureverse WITH PASSWORD '$dbPassword';"
+   ```
+
+   This alters the database role only; it does not delete or reset data. For a new empty volume, no manual role rotation is needed. The `.env` file is ignored by Git.
 
 2. Start the local database:
 
@@ -92,6 +104,7 @@ Unexpected server errors are logged locally and returned as generic JSON message
 - Apply existing migrations locally with `npm run db:deploy`.
 - `npm run seed` is for development only; it creates an example analyst and synthetic campaign data. It does not reset an existing demo account password.
 - PostgreSQL data stays in the local Docker volume named `database_pgdata`.
+- The prior credential remains in older Git history. This branch removes tracked environment files and rotates local settings, but does not rewrite shared Git history; do not reuse that credential. Purging history requires coordinated history rewriting and a force-push.
 
 ## GitHub Pages limitation
 
