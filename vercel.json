@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build-static-preview.js",
+  "cleanUrls": true,
+  "framework": null,
+  "installCommand": null,
+  "outputDirectory": "_site"
+}

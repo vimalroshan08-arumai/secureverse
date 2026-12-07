@@ -28,10 +28,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static preview
-        run: |
-          mkdir -p _site/css
-          cp frontend/pages/index.html frontend/pages/about.html _site/
-          cp frontend/css/styles.css _site/css/styles.css
+        run: node scripts/build-static-preview.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
